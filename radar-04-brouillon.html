@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex" name="robots"/>
+<title>La Vigie PFNL — Nº 04, décembre 2026 (BROUILLON)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #FCFCFA; --panel: #FFFFFF; --ink: #16211A; --ink-2: #4E5A51; --ink-3: #8B958D;
+    --line: #E3E6E0; --green: #1F7A4D; --green-deep: #135A37; --green-wash: #E4F2EA;
+    --urgent: #B4560A; --urgent-wash: #FBEDDD;
+    /* Repères de section : une couleur par rubrique, sourdes et harmonisées */
+    --sec-actu: #1F7A4D;    /* vert forêt — le cœur du numéro */
+    --sec-fin: #B4560A;     /* orange brûlé — l'argent et les échéances */
+    --sec-rech: #1A6480;    /* bleu ardoise — la connaissance */
+    --sec-appel: #8A6A1F;   /* ocre — l'invitation à participer */
+    --sec-cal: #5D5091;     /* indigo — le temps qui vient */
+    --sec-portrait: #7A4560; /* prune — la chronique humaine */
+    --sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--green-deep); font-weight: 600; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 2px; }
+  .proto-bar { background: var(--urgent); color: #fff; font-size: 12.5px; font-weight: 600; text-align: center; padding: 10px 16px; letter-spacing: 0.02em; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .proto-bar strong { background: #fff; color: var(--urgent); font-weight: 800; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; padding: 3px 11px; border-radius: 4px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 30px 28px 60px; }
+
+  .head { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; border-bottom: 3px solid var(--ink); flex-wrap: wrap; }
+  .beacon { width: 46px; height: 46px; border-radius: 50%; background: var(--green); position: relative; flex-shrink: 0; }
+  .beacon::after { content: ''; position: absolute; inset: 14px; border-radius: 50%; background: #fff; }
+  .beacon::before { content: ''; position: absolute; inset: 6px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.55); }
+  .head h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; }
+  .head h1 span { color: var(--green); }
+  .head .meta { margin-left: auto; text-align: right; }
+  .head-explore { display: block; font-size: 11.5px; font-weight: 700; color: var(--green-deep); margin-bottom: 5px; }
+  .head .meta .n { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+  .head .meta .t { font-size: 12px; color: var(--ink-3); }
+
+  .ouverture {
+    display: grid; grid-template-columns: 1fr; gap: 22px;
+    border: 1px solid var(--line); border-left: 5px solid var(--green);
+    background: var(--panel); border-radius: 0 12px 12px 0;
+    padding: 26px 30px; margin: 28px 0 6px;
+  }
+  .ouverture p { font-size: 15.5px; max-width: 66ch; }
+  .ouverture p:first-child { font-size: 17px; line-height: 1.5; }
+  .ouverture p + p { margin-top: 12px; }
+  .ouverture .sig { font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); margin-top: 16px; }
+  .ouv-resume { border-top: 1px solid var(--line); padding-top: 18px; }
+  .ouv-k { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px; }
+  .ouv-l { display: flex; align-items: baseline; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .ouv-l:last-child { border-bottom: none; padding-bottom: 0; }
+  .ouv-l .n { font-size: 23px; font-weight: 800; color: var(--green); min-width: 32px; font-variant-numeric: tabular-nums; line-height: 1; }
+  .ouv-l .t { font-size: 12.5px; color: var(--ink-2); line-height: 1.35; }
+  @media (min-width: 920px) {
+    .ouverture { grid-template-columns: minmax(0, 1fr) 280px; gap: 40px; padding: 30px 34px; }
+    .ouv-resume { border-top: none; border-left: 1px solid var(--line); padding-top: 0; padding-left: 30px; }
+  }
+
+  .layout { display: grid; grid-template-columns: 1fr; gap: 0 44px; margin-top: 26px; }
+  @media (min-width: 920px) {
+    .layout { grid-template-columns: minmax(0, 1fr) 350px; }
+    .side { order: 2; }
+    .main { order: 1; }
+  }
+
+  .sec { margin-bottom: 36px; }
+  .sec-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .sec-head .b { width: 12px; height: 12px; border-radius: 3px; background: var(--green); flex-shrink: 0; }
+  .sec-head h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; text-wrap: balance; }
+  .sec-head .cnt { margin-left: auto; font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+  .fin-scroll { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  .fin { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 620px; }
+  .fin th { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); text-align: left; padding: 10px 14px; border-bottom: 2px solid var(--line); }
+  .fin td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .fin tr:last-child td { border-bottom: none; }
+  .fin td:first-child { font-weight: 700; }
+  .fin td a, .cal-row .ev a, .tl .e a, .dl-card .what a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(31,122,77,.35); }
+  .fin td a:hover, .cal-row .ev a:hover, .tl .e a:hover, .dl-card .what a:hover { color: var(--green-deep); border-bottom-color: var(--green); }
+  .fin .sub { display: block; font-weight: 400; color: var(--ink-2); font-size: 12.5px; margin-top: 2px; }
+  .tag-new { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; background: var(--green-wash); color: var(--green-deep); padding: 2px 7px; border-radius: 8px; margin-left: 6px; vertical-align: 2px; }
+  .ech { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ech.detail { white-space: normal; font-weight: 600; font-size: 12.5px; line-height: 1.45; min-width: 150px; }
+  .ech.soon { color: var(--urgent); }
+
+  .flash { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 18px; }
+  .flash-item { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .flash-item:last-child { border-bottom: none; }
+  .flash .reg { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green-deep); min-width: 132px; flex-shrink: 0; }
+  .flash .txt { font-size: 14px; }
+  .flash .txt a, .appel-list a {
+    display: inline-flex; align-items: center; gap: 4px; vertical-align: 1px;
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--green-deep); background: var(--green-wash);
+    padding: 3px 10px; border-radius: 20px; white-space: nowrap;
+    text-decoration: none; transition: background 0.12s, color 0.12s;
+  }
+  .flash .txt a::after, .appel-list a::after { content: '\2197'; font-size: 11px; font-weight: 700; }
+  .flash .txt a:hover, .appel-list a:hover { background: var(--green-deep); color: #fff; text-decoration: none; }
+  @media (max-width: 560px) { .flash-item { flex-direction: column; gap: 3px; } }
+
+  .portrait { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--sec-portrait); border-radius: 0 10px 10px 0; padding: 20px 24px; }
+  .portrait .kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sec-portrait); }
+  .portrait h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; margin-top: 4px; }
+  .portrait h3 .annees { font-weight: 500; color: var(--ink-3); font-size: 16px; }
+  .portrait .fonction { font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
+  .portrait .corps { font-size: 14px; color: var(--ink-2); line-height: 1.6; margin-top: 12px; }
+  .portrait .corps + .corps { margin-top: 10px; }
+  .portrait .corps em { font-style: italic; color: var(--ink); }
+  .portrait .note { font-size: 12.5px; color: var(--ink-3); line-height: 1.55; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+  .appel-list li { margin: 0 0 9px 18px; font-size: 14.5px; }
+
+  .cal-list { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 4px 18px; }
+  .cal-row { display: flex; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .cal-row:last-child { border-bottom: none; }
+  .cal-row .dt { font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--green-deep); min-width: 118px; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+  .cal-row .ev { font-size: 14px; }
+  .cal-row .ev .w { color: var(--ink-3); font-size: 13px; }
+  @media (max-width: 560px) { .cal-row { flex-direction: column; gap: 3px; } }
+
+  .side-box { margin-bottom: 28px; }
+  .side-k { font-size: 11.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+  .side-k.hot { color: var(--urgent); }
+  .dl-card { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--urgent); border-radius: 8px; padding: 12px 14px; margin-bottom: 9px; }
+  .dl-card .when { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--urgent); font-variant-numeric: tabular-nums; }
+  .dl-card .what { font-size: 13.5px; font-weight: 600; margin-top: 3px; line-height: 1.4; }
+  .tl { list-style: none; border-left: 2px solid var(--line); margin-left: 6px; padding-left: 18px; }
+  .tl li { position: relative; padding: 2px 0 14px; }
+  .tl li::before { content: ''; position: absolute; left: -23.5px; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--green); border: 2px solid var(--bg); }
+  .tl .d { font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green-deep); font-variant-numeric: tabular-nums; }
+  .tl .e { font-size: 13.5px; font-weight: 600; line-height: 1.4; }
+  .tl .w { font-size: 12px; color: var(--ink-3); }
+  .chiffre { background: var(--green-deep); border: none; border-radius: 12px; padding: 26px 24px 22px; text-align: center; color: #fff; }
+  .chiffre .big { font-size: 72px; font-weight: 800; color: #fff; line-height: 0.9; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+  .chiffre .txt { font-size: 13.5px; line-height: 1.5; color: #D8E8DE; margin-top: 12px; }
+  .chiffre .src { font-size: 11px; color: #8FB69F; margin-top: 12px; }
+  .chiffre .src a { color: #B7D3C2; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.28); }
+  .chiffre .src a:hover { color: #fff; border-bottom-color: #fff; text-decoration: none; }
+  .chiffre .trop-peu { display: block; margin-top: 6px; color: #FBC9A0; font-weight: 800; }
+  .chiffre .cta-row { margin-top: 16px; }
+  .chiffre .cta-row .cta { display: inline-block; background: #fff; color: var(--green-deep); font-weight: 800; font-size: 13.5px; padding: 11px 22px; border-radius: 8px; text-decoration: none; }
+  .chiffre .cta-row .cta:hover { text-decoration: none; background: #EAF3ED; }
+  .chiffre .relance { font-size: 12.5px; line-height: 1.5; color: #C3DACD; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.16); text-align: left; }
+  .chiffre .relance a { color: #fff; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,0.5); }
+  .chiffre .relance a:hover { color: #fff; border-bottom-color: #fff; text-decoration: none; }
+  .dl-card.sondage { border-top-color: var(--green); }
+  .dl-card.sondage .when { color: var(--green-deep); }
+  .dl-card .dl-cta { display: inline-block; margin-top: 7px; font-size: 12.5px; font-weight: 700; }
+  .side-sub { background: var(--green-wash); border: 2px dashed var(--green); border-radius: 10px; padding: 16px 18px; }
+  .side-sub h3 { font-size: 14.5px; font-weight: 800; color: var(--green-deep); }
+  .side-sub p { font-size: 12.5px; color: var(--ink-2); margin: 5px 0 10px; }
+  .side-sub .cta { display: inline-block; background: var(--green-deep); color: #fff; font-weight: 700; font-size: 13px; padding: 9px 16px; border-radius: 7px; }
+  .side-sub .cta:hover { text-decoration: none; filter: brightness(1.1); }
+
+  .abo-band {
+    background: var(--green-deep); color: #fff; border-radius: 12px;
+    padding: 26px 32px; margin-top: 38px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  }
+  .abo-band h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+  .abo-band p { font-size: 13.5px; color: #B9D4C3; margin-top: 5px; max-width: 54ch; }
+  .abo-band .cta {
+    background: #fff; color: var(--green-deep); font-weight: 800; font-size: 14.5px;
+    padding: 13px 26px; border-radius: 8px; white-space: nowrap; text-decoration: none;
+  }
+  .abo-band .cta:hover { text-decoration: none; background: #EAF3ED; }
+  .abo-band p a { color: #fff; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,.45); text-decoration: none; }
+  .abo-band p a:hover { border-bottom-color: #fff; }
+  .abo-fb { margin-top: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; font-size: 13px; color: var(--ink-2); }
+  .abo-fb strong { color: var(--ink); }
+  .fallback-texte { display: block; width: 100%; margin-top: 8px; font-family: monospace; font-size: 12px; padding: 8px 10px; border-radius: 6px; border: none; resize: vertical; min-height: 90px; color: var(--ink); background: #fff; }
+  .fallback-copier { display: inline-block; margin-top: 6px; font-family: var(--sans); font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.15); background: rgba(255,255,255,0.6); color: var(--ink); cursor: pointer; }
+  .foot { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-3); align-items: flex-start; }
+  .foot-legal { margin-top: 5px; }
+  .foot-legal a { color: var(--ink-2); font-weight: 700; border-bottom: 1px solid rgba(31,122,77,.4); }
+  .foot-legal a:hover { color: var(--green-deep); text-decoration: none; }
+  .foot .links { display: flex; gap: 16px; align-items: center; }
+  .btn-pdf { font-family: var(--sans); font-size: 12.5px; font-weight: 700; color: var(--ink-2); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 6px 13px; cursor: pointer; }
+
+  @media print {
+    .side-sub, .btn-pdf, .abo-band, .abo-fb, .foot .links { display: none; }
+    /* Une épreuve imprimée doit rester identifiable comme telle */
+    .proto-bar { background: #fff; color: var(--urgent); border: 2px solid var(--urgent); border-radius: 6px; margin-bottom: 14px; padding: 8px 12px; }
+    .proto-bar strong { background: none; color: var(--urgent); border: 1px solid var(--urgent); }
+    body { background: #fff; font-size: 11pt; }
+    .wrap { padding: 0; max-width: none; }
+    .layout, .ouverture { grid-template-columns: 1fr; gap: 0; }
+    /* Le contenu principal avant la colonne latérale sur papier */
+    .layout .main { order: 1; }
+    .layout .side { order: 2; margin-top: 18px; }
+    .ouv-resume { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 14px; margin-top: 14px; }
+    /* Le chiffre du mois : les fonds ne s'impriment pas, on inverse pour rester lisible */
+    .chiffre { background: #fff; border: 2px solid var(--green-deep); color: var(--ink); }
+    .chiffre .big { color: var(--green-deep); }
+    .chiffre .txt, .chiffre .relance { color: var(--ink-2); }
+    .chiffre .src { color: var(--ink-3); }
+    .chiffre .src a { color: var(--green-deep); border-bottom-color: var(--line); }
+    .chiffre .trop-peu { color: var(--urgent); }
+    .chiffre .cta-row .cta { background: var(--green-deep); color: #fff; }
+    .chiffre .relance { border-top-color: var(--line); }
+    .chiffre .relance a { color: var(--green-deep); border-bottom-color: var(--green); }
+    /* Pastilles « source » : sans fond imprimé, on garde un libellé lisible */
+    .flash .txt a, .appel-list a { background: none; color: var(--green-deep); padding: 0; border: 1px solid var(--line); padding: 1px 6px; }
+    /* Éviter les coupures au milieu d'un élément */
+    /* Garder groupés les éléments courts, mais laisser les longues sections
+       se répartir sur plusieurs pages plutôt que d'en sauter une entière. */
+    .flash-item, .cal-row, .dl-card, .chiffre, .portrait, .side-box, tr { break-inside: avoid; }
+    .sec-head, .side-k { break-after: avoid; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+  .placeholder { border: 2px dashed var(--line); border-radius: 10px; padding: 22px 20px; text-align: center; color: var(--ink-3); font-size: 13px; font-style: italic; background: var(--bg); }
+</style>
+<div class="proto-bar"><strong>Épreuve</strong></div>
+<div class="wrap">
+<header class="head">
+<div aria-hidden="true" class="beacon"></div>
+<h1>La Vigie <span>PFNL</span></h1>
+<div class="meta">
+<a class="head-explore" href="portail.html">Explorer les numéros →</a>
+<div class="n">Décembre 2026 · Nº 04</div>
+<div class="t">L'infolettre du secteur des PFNL</div>
+</div>
+</header>
+<div class="ouverture">
+<div class="ouv-mot">
+<p><strong>Dix ans après sa première édition, MYCO a servi 10 623 assiettes forestières en douze jours dans 21 restaurants de la Mauricie et attiré 409 personnes à ses activités mycotouristiques.</strong> La Filière Mauricie chiffre les retombées directes à 203 700 $, et son cumul depuis 2017 dépasse 902 000 $. Voilà une filière régionale qui mesure ce qu’elle produit, année après année, et qui donne au reste du secteur un repère dont il manque encore.</p><p>Le deuxième fil du mois se lit dans les listes officielles de projets financés plutôt que dans les communiqués. Le Fonds d’initiatives nordiques soutient le séchage de plantes et de baies dans quatre communautés du Nunavik, une filiale biologique d’orpin rose sur la Côte-Nord et une formation en ligne sur la cueillette au Cégep de Baie-Comeau. Deux rapports déposés à la MRC des Laurentides publient les premiers chiffres de rendement et de rentabilité de la culture de PFNL au Québec, jusqu’à 700 g de morilles au mètre carré d’un côté, un bilan financier encore déficitaire de l’autre. Ces documents existent, ils sont publics, et presque personne ne les lit.</p><p>Le troisième fil vient de plus loin. La Stratégie mondiale pour la conservation de la fonge a été lancée à la COP17 d’Erevan, avec une délégation québécoise, pendant qu’Ottawa déposait une première stratégie forestière de 6,5 G$ où les produits non ligneux ne sont pas nommés. Entre les deux, la refonte du régime forestier québécois se prépare « autour d’une même table », selon la ministre. Reste à savoir qui s’y assoira.</p><div class="sig">L'équipe de la concertation du secteur des PFNL au Québec</div>
+</div>
+<div class="ouv-resume">
+<div class="ouv-k">Dans ce numéro</div>
+<div class="ouv-l"><span class="n">17</span><span class="t">programmes de financement ouverts</span></div>
+<div class="ouv-l"><span class="n">18</span><span class="t">nouvelles des régions et de la recherche</span></div>
+<div class="ouv-l"><span class="n">5</span><span class="t">appels à participation</span></div>
+<div class="ouv-l"><span class="n">18</span><span class="t">rendez-vous à l'agenda</span></div>
+</div>
+</div>
+<div class="layout">
+<aside class="side">
+<div class="side-box">
+<div class="side-k hot">À ne pas manquer</div>
+<div class="dl-card"><div class="when">9 décembre 2026, 16 h</div><div class="what"><a href="https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/forets/recherche-connaissances/appel-projets-recherche" rel="noopener noreferrer" target="_blank">Échéance, appel de recherche en aménagement durable des forêts (MRNF)</a></div></div><div class="dl-card"><div class="when">11 décembre 2026</div><div class="what"><a href="https://www.newswire.ca/fr/news-releases/amenagement-forestier-en-outaouais-consultation-publique-du-10-novembre-au-11-decembre-2026-843139674.html" rel="noopener noreferrer" target="_blank">Fin de la consultation publique sur l’aménagement forestier de l’Outaouais</a></div></div><div class="dl-card"><div class="when">15 décembre 2026</div><div class="what"><a href="https://www.newswire.ca/fr/news-releases/amenagement-forestier-en-mauricie-consultation-publique-du-17-novembre-au-15-decembre-2026-814726941.html" rel="noopener noreferrer" target="_blank">Fin de la consultation publique sur le plan d’aménagement spécial de la Mauricie</a></div></div><div class="dl-card"><div class="when">16 décembre 2026</div><div class="what"><a href="https://www.mrcal.ca/participer/appels-de-projet/vitalisation-2026" rel="noopener noreferrer" target="_blank">Échéance, appel de vitalisation de la MRC d’Antoine-Labelle</a></div></div><div class="dl-card"><div class="when">24 décembre 2026</div><div class="what"><a href="https://www.mrcvg.qc.ca/appel-de-projets-en-securite-alimentaire-une-enveloppe-de-500-000-disponible-pour-loutaouais/" rel="noopener noreferrer" target="_blank">Échéance, appel de projets en sécurité alimentaire de l’Outaouais (500 000 $)</a></div></div><div class="dl-card"><div class="when">11 janvier 2027</div><div class="what"><a href="https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/programme-developpement-territorial-sectoriel" rel="noopener noreferrer" target="_blank">Échéance, PDTS — sous-volets 1.1 et 2.2 (MAPAQ)</a></div></div><div class="dl-card"><div class="when">13 janvier 2027, 16 h</div><div class="what"><a href="https://frq.gouv.qc.ca/programme/programme-de-recherche-en-partenariat-agriculture-durable-ii-volet-1-reseau-quebecois-de-recherche-en-agriculture-durable/" rel="noopener noreferrer" target="_blank">Échéance, Agriculture durable II, volet 1 (FRQ)</a></div></div><div class="dl-card"><div class="when">15 février 2027</div><div class="what"><a href="https://www.admissionfp.com/programmes-et-formations/aep/4277/groupes/19141" rel="noopener noreferrer" target="_blank">Fin des admissions, cohorte AEP PFNL de Causapscal</a></div></div>
+</div>
+<div class="side-box">
+<div class="side-k">Le chiffre du mois</div>
+<div class="chiffre">
+<div class="big">10 623</div>
+<div class="txt">assiettes forestières servies en douze jours par 21 restaurants de la Mauricie à la 10<sup>e</sup> édition de MYCO, une hausse de 32,6 % sur les 8 013 assiettes de 2025.</div>
+<div class="src"><a href="https://www.lhebdojournal.com/actualites/bilan-positif-pour-la-10e-edition-du-rendez-vous-myco/" rel="noopener noreferrer" target="_blank">L’Hebdo Journal</a>, 19 novembre 2026</div>
+</div></div>
+<div class="side-box">
+<div class="side-sub">
+<h3>Une nouvelle à partager ?</h3>
+<p>Une initiative, une formation, un appel à projets dans votre région : soumettez l'information, elle pourra paraître dans le prochain numéro.</p>
+<a class="cta" href="suggerer.html">Soumettre une information</a>
+</div>
+</div>
+</aside>
+<div class="main">
+<section class="sec">
+<div class="sec-head"><span class="b" style="background:var(--sec-actu)"></span><h2>En bref, d'une région à l'autre</h2><span class="cnt">12 nouvelles</span></div><div class="flash"><div class="flash-item"><span class="reg">MAURICIE — LES SIX TERRITOIRES DE LA RÉGION</span><span class="txt">La 10ᵉ édition de MYCO progresse sur tous ses indicateurs. La Filière Mauricie a publié le bilan de la 10ᵉ édition de MYCO. Vingt-et-un restaurants y ont servi 10 623 assiettes forestières en douze jours, contre 8 013 l’an dernier, pour 182 705 $ de ventes directes. Les 24 activités mycotouristiques ont réuni 409 participants, contre 215 en 2025, et les retombées directes sont estimées à 203 700 $. <a href="https://www.lhebdojournal.com/actualites/bilan-positif-pour-la-10e-edition-du-rendez-vous-myco/" rel="noopener noreferrer" target="_blank">source</a></span></div><div class="flash-item"><span class="reg">BAS-SAINT-LAURENT — KAMOURASKA</span><span class="txt">Un contrat de 45 000 $ pour le parcours numérique du Mois du champignon. Le procès-verbal du conseil de la MRC de Kamouraska du 14 octobre 2026 octroie un contrat de 45 000 $ avant taxes à la firme Charlie Tango pour réaliser le parcours ludique et numérique du Mois du champignon. Les Caisses Desjardins du Kamouraska et l’association touristique régionale du Bas-Saint-Laurent financent le projet. La date de lancement n’est pas publiée. <a href="https://mrckamouraska.com/documentation/proces-verbal-de-la-seance-du-conseil-de-la-mrc-du-14-octobre-2026/" rel="noopener noreferrer" target="_blank">source</a></span></div><div class="flash-item"><span class="reg">LAURENTIDES — MONT-LAURIER</span><span class="txt">Le 3ᵉ Sommet du mycotourisme a réuni la filière à l’Espace Théâtre. Le 3ᵉ Sommet du mycotourisme s’est tenu les 25 et 26 novembre 2026. La journée du 26 comptait dix présentations, dont les facteurs clés de succès du mycotourisme par Martin Cloutier et Laurent Renard (UQAM), le cas du Kamouraska mycologique et la professionnalisation des guides mycologues. Aucun compte rendu n’était publié au 30 novembre. <a href="https://acpfnl.s1.yapla.com/fr/event-90444" rel="noopener noreferrer" target="_blank">source</a></span></div><div class="flash-item"><span class="reg">CÔTE-NORD — BAIE-COMEAU</span><span class="txt">100 000 $ pour une formation en ligne sur la cueillette. Le Fonds d’initiatives nordiques accorde 100 000 $ au Cégep de Baie-Comeau pour créer une formation en ligne sur la valorisation et la cueillette des produits forestiers non ligneux, destinée aux travailleurs des communautés de la Côte-Nord. La page de formation continue du cégep n’annonce aucune date d’ouverture des inscriptions. <a href="https://www.quebec.ca/en/housing-territory/land-use-planning-territorial-development/territorial-development/northern-territory-development/financial-support/northern-initiatives/fonds-initiatives-nordiques-winter-2026" rel="noopener noreferrer" target="_blank">source</a></span></div><div class="flash-item"><span class="reg">NUNAVIK — QUATRE COMMUNAUTÉS</span><span class="txt">100 000 $ pour équiper le séchage de plantes et de baies. La Société Makivvik, par sa filiale Northern Delights, reçoit 100 000 $ du Fonds d’initiatives nordiques pour installer des conteneurs préélectrifiés et de l’équipement de séchage destinés à la récolte de plantes et de baies à Kuujjuarapik, Kangiqsualujjuaq, Umiujaq et Inukjuak. Le projet fait partie de vingt projets totalisant plus de 2,8 M$. <a href="https://www.quebec.ca/en/news/actualites/detail/fonds-dinitiatives-nordiques-more-than-28-million-for-twenty-nord-du-quebec-projects-71196" rel="noopener noreferrer" target="_blank">source</a></span></div><div class="flash-item"><span class="reg">NORD-DU-QUÉBEC — EEYOU ISTCHEE BAIE-JAMES</span><span class="txt">100 000 $ à Biopterre pour élargir une gamme d’huiles essentielles. Biopterre, centre collégial de transfert de technologie, consolide la gamme d’huiles essentielles de BoreA Canada en y ajoutant des produits de niche tirés de la forêt boréale. Le Fonds d’initiatives nordiques y verse 100 000 $, au volet des initiatives de nature entrepreneuriale. Les espèces récoltées ne sont pas précisées. <a href="https://www.quebec.ca/habitation-territoire/amenagement-developpement-territoires/developpement/developpement-territoire-nordique/aide-financiere/fonds-initiatives-nordiques/projets-selectionnes" rel="noopener noreferrer" target="_blank">source</a></span></div><div class="flash-item"><span class="reg">ABITIBI-TÉMISCAMINGUE — TIMISKAMING</span><span class="txt">Plus de 25 PFNL commercialisés par la Première Nation de Timiskaming. L’Initiative de foresterie autochtone de Ressources naturelles Canada attribue 292 000 $ à la Première Nation de Timiskaming pour des entreprises autochtones de collecte, de transformation et de commercialisation de plus de 25 produits forestiers non ligneux, dont les champignons sauvages, le thé du Labrador et la viorne trilobée. <a href="https://ressources-naturelles.canada.ca/financement-partenariats/projets-finances-ifa" rel="noopener noreferrer" target="_blank">source</a></span></div><div class="flash-item"><span class="reg">CENTRE-DU-QUÉBEC</span><span class="txt">Un ingénieur forestier affecté à la mycologie au Syndicat des producteurs de bois. Le Syndicat des producteurs de bois du Centre-du-Québec offre des services en agroforesterie et en produits forestiers non ligneux, dont l’identification des potentiels de croissance des PFNL dans un boisé. Frédérique Gagnon-Lupien couvre l’agroforesterie et Patrick Lupien la mycologie, « notamment pour les cueilleurs professionnels et la culture de champignons forestiers ». <a href="https://www.foretprivee.ca/centreduquebec/mes-services/services-en-agroforesterie-et-produits-forestiers-non-ligneux/" rel="noopener noreferrer" target="_blank">source</a></span></div><div class="flash-item"><span class="reg">BAS-SAINT-LAURENT — ESPRIT-SAINT</span><span class="txt">Les baies de genièvre entrent en phase de pépinière. Biopterre poursuit avec la Distillerie Mitis son projet de culture du genévrier, déjà présenté au Nº 03, qui franchit l’étape de la pépinière. Karine Lebeau y cultive 600 plants aux Jardins d’la terre du bout du rang. Le projet ajoute une serre de bouturage et un volet huiles et parfums. La première récolte est attendue dans sept à dix ans. <a href="https://journallesoir.ca/2026/10/04/baies-de-genievre-le-bas-saint-laurent-veut-etre-le-roi-du-quebec/" rel="noopener noreferrer" target="_blank">source</a></span></div><div class="flash-item"><span class="reg">MONTRÉAL — RUE BEAUBIEN</span><span class="txt">Mise en garde sur des veloutés de champignons en pot de verre. Le 13 novembre 2026, le MAPAQ et la Ville de Montréal ont mis en garde la population au sujet de veloutés de champignons en pot de verre préparés et vendus par Panier Gourmand. Tous les lots dépourvus de la mention « Garder réfrigéré » sont visés, à risque de classe 1. L’exploitant procède au rappel. <a href="https://www.newswire.ca/fr/news-releases/mise-en-garde-a-la-population-absence-de-la-mention-garder-refrigere-sur-l-etiquette-des-veloutes-de-champignons-en-pot-de-verre-prepares-et-vendus-par-l-entreprise-panier-gourmand-880202345.html" rel="noopener noreferrer" target="_blank">source</a></span></div><div class="flash-item"><span class="reg">QUÉBEC — POLITIQUE RÉGLEMENTAIRE</span><span class="txt">La refonte du régime forestier se fera « autour d’une même table ». Le 27 novembre 2026, le ministère des Ressources naturelles et des Forêts a réagi à l’annonce fédérale du même jour en rappelant que l’aménagement des forêts relève de la compétence exclusive du Québec. La ministre Natalie Bisaillon y déclare : « La refonte de notre régime forestier se fera ici, avec les gens du milieu, autour d’une même table ». <a href="https://www.newswire.ca/fr/news-releases/quebec-prend-acte-de-la-strategie-forestiere-federale-et-rappelle-que-la-gestion-de-la-foret-releve-de-ses-competences-831038578.html" rel="noopener noreferrer" target="_blank">source</a></span></div><div class="flash-item"><span class="reg">QUÉBEC — POLITIQUE RÉGLEMENTAIRE</span><span class="txt">Une première stratégie forestière fédérale de 6,5 G$, sans mention des produits non ligneux. Ottawa a dévoilé le 27 novembre 2026 sa première stratégie pour le secteur forestier, assortie de 6,5 G$ sur six ans proposés au budget de 2026, dont 4 G$ pour un accélérateur du secteur. Elle compte quatre piliers et lance une initiative de diversification économique des régions forestières. Les produits forestiers non ligneux n’y sont pas mentionnés. <a href="https://www.newswire.ca/fr/news-releases/le-secretaire-parlementaire-claude-guay-est-au-quebec-pour-presenter-la-toute-premiere-strategie-federale-pour-le-secteur-forestier-du-canada-826316287.html" rel="noopener noreferrer" target="_blank">source</a></span></div></div>
+</section>
+<section class="sec">
+<div class="sec-head"><span class="b" style="background:var(--sec-rech)"></span><h2>Recherche, savoir-faire et innovation</h2><span class="cnt">6 nouvelles</span></div><div class="flash"><div class="flash-item"><span class="reg">CAPITALE-NATIONALE — QUÉBEC ET MONTRÉAL</span><span class="txt">Le portrait sensoriel de 22 champignons forestiers est publié dans Food Research International. L’étude annoncée au Nº 03 a paru dans le numéro du 1ᵉʳ novembre 2026. Les panélistes, cuisiniers et cueilleurs, ont produit 2 317 descripteurs. Les notes forestières dominent, devant les notes fruitées, végétales, animales et marines. Les auteurs posent les bases d’un premier lexique sensoriel québécois des champignons. <a href="https://pubmed.ncbi.nlm.nih.gov/42705713/" rel="noopener noreferrer" target="_blank">source</a></span></div><div class="flash-item"><span class="reg">LAURENTIDES — SAINTE-LUCIE-DES-LAURENTIDES</span><span class="txt">Des rendements allant jusqu’à 700 g de morilles au mètre carré. Le rapport de Violon et Champignon, signé par l’agronome Vincent Leblanc, fait état de fructifications au printemps 2024 puis de bons rendements au printemps 2025 avec trois souches, jusqu’à 700 g/m² pour la souche MY et 601 g/m² pour la souche MF. L’irrigation par tuyaux suintants s’avère déterminante et la récolte s’est vendue au marché de Val-David. <a href="https://mrclaurentides.qc.ca/wp-content/uploads/2026/02/Rapport_Projet_morilles_Violon_et_Champignon_2024-2025.pdf" rel="noopener noreferrer" target="_blank">source</a></span></div><div class="flash-item"><span class="reg">LAURENTIDES — MRC DES LAURENTIDES</span><span class="txt">Premiers chiffres de rentabilité pour l’onagre et la bardane cultivées en rangs. La Récolte de la Rouge, d’Audrie Tremblay et Mathieu Roy, a cultivé onagre, grande bardane et sureau du Canada en rangs, avec récolte mécanisée. Le bilan de deux ans donne 47 kg de bardane en 2024, 7,7 kg en 2025 et 16 kg d’onagre, pour 2 506,50 $ de revenus et 8 631,18 $ de dépenses. Gourmet Sauvage est l’acheteur. <a href="https://mrclaurentides.qc.ca/wp-content/uploads/2026/02/Rapport-Recolte-de-la-Rouge-Production-de-PFNL-en-champ-2024-2025-1.pdf" rel="noopener noreferrer" target="_blank">source</a></span></div><div class="flash-item"><span class="reg">BAS-SAINT-LAURENT — ZEC CHAPAIS</span><span class="txt">Cinq sites de PFNL implantés en forêt publique, avec mesure de la survie des plants. Biopterre a implanté cinq sites expérimentaux dans la ZEC Chapais, unités d’aménagement 011-71 et 012-72, pour tester la culture de PFNL en forêt publique à usages multiples. La matteuccie fougère-à-l’autruche affiche une survie de 91 à 100 %, la myrrhe odorante survit sur quatre sites sur cinq, l’asaret, l’hydraste et le ginseng très peu. <a href="https://tgirt.crdbsl.org/content/4-documentation/5-autres-ressources-forestieres/rapport-final-pfnl-avril-2026.pdf" rel="noopener noreferrer" target="_blank">source</a></span></div><div class="flash-item"><span class="reg">BAS-SAINT-LAURENT — LA POCATIÈRE</span><span class="txt">212 119 $ pour valoriser le goût umami des champignons. Le Centre de développement bioalimentaire du Québec reçoit 212 119 $ du volet 2 du Programme Innovation bioalimentaire du MAPAQ pour le projet « Valoriser le potentiel umami des champignons : une savoureuse transition vers la réduction de sodium dans l’apport alimentaire des Québécois ». La liste officielle ne donne ni date d’octroi ni état d’avancement. <a href="https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/agriculture-pecheries-alimentation/programmes/innovation-bioalimentaire/LI_liste-projets-finances-PIB_MAPAQ.pdf" rel="noopener noreferrer" target="_blank">source</a></span></div><div class="flash-item"><span class="reg">ESTRIE — SAINT-CAMILLE</span><span class="txt">138 350 $ pour des tableaux nutritionnels de PFNL. La liste des projets financés du Programme de développement territorial et sectoriel du MAPAQ attribue 138 350 $ à la Coop de solidarité Cultur’Innov pour le « Développement de tableaux nutritionnels pour les produits forestiers non ligneux (PFNL) : petits fruits émergents et champignons ». La liste ne donne ni année ni région par projet. <a href="https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/agriculture-pecheries-alimentation/programmes/developpement-territorial-sectoriel/LI_projets-finances-PDTS_MAPAQ.pdf" rel="noopener noreferrer" target="_blank">source</a></span></div></div>
+</section>
+<section class="sec">
+<div class="sec-head"><span class="b" style="background:var(--sec-appel)"></span><h2>Le secteur cherche</h2><span class="cnt">5 appels ouverts</span></div>
+<ul class="appel-list">
+<li><strong>Adhésion à l’ACPFNL pour 2026-2027.</strong> L’Association pour la commercialisation des produits forestiers non ligneux a ouvert sa période d’adhésion du 30 novembre 2026 au 29 novembre 2027, avec deux catégories affichées, « Organisation partenaire » à 100,00 $ et « Professionnel » à 25,00 $. <a href="https://www.acpfnl.ca/" rel="noopener noreferrer" target="_blank">S’informer</a></li><li><strong>Consultation sur l’aménagement forestier de l’Outaouais, jusqu’au 11 décembre 2026.</strong> Le MRNF consulte du 10 novembre au 11 décembre sur les plans d’aménagement forestier intégré opérationnels des unités 071-51, 071-52, 072-51, 073-51, 073-52 et 074-51, et sur les plans spéciaux de récupération des bois touchés par la tordeuse. <a href="https://www.newswire.ca/fr/news-releases/amenagement-forestier-en-outaouais-consultation-publique-du-10-novembre-au-11-decembre-2026-843139674.html" rel="noopener noreferrer" target="_blank">Consulter</a></li><li><strong>Consultation sur un plan d’aménagement spécial en Mauricie, jusqu’au 15 décembre 2026.</strong> Le MRNF consulte du 17 novembre au 15 décembre sur la récupération des arbres tombés ou endommagés par les vents violents de l’été 2026, dans les unités 041-51, 042-51, 043-51 et 043-52. <a href="https://www.newswire.ca/fr/news-releases/amenagement-forestier-en-mauricie-consultation-publique-du-17-novembre-au-15-decembre-2026-814726941.html" rel="noopener noreferrer" target="_blank">Consulter</a></li><li><strong>Deux nouvelles cohortes de l’AEP Exploitation de produits forestiers non ligneux, code 4277.</strong> La cohorte de Causapscal, au CFP Matanie, Vallée et Foresterie, se donne du 29 mars au 20 août 2027, douze places, admission close le 15 février 2027. Celle du secteur de Coaticook, au Service aux entreprises Estrie, se donne du 19 avril au 30 septembre 2027, treize places, admission close le 5 avril 2027. <a href="https://www.admissionfp.com/programmes-et-formations/aep/4277/groupes" rel="noopener noreferrer" target="_blank">S’informer</a></li><li><strong>Reconnaissance des acquis et des compétences en PFNL, à entrée continue.</strong> Le groupe RAC-PFNL6 du Centre de services scolaire des Samares, à Saint-Charles-Borromée, offre une démarche de reconnaissance des acquis pour l’AEP 4277, à horaire variable de jour et de soir, vingt places, à entrée continue depuis juillet 2026. <a href="https://www.admissionfp.com/programmes-et-formations/aep/4277/groupes/18699" rel="noopener noreferrer" target="_blank">S’informer</a></li></ul>
+</section><section class="sec">
+<div class="sec-head"><span class="b" style="background:var(--sec-fin)"></span><h2>Programmes et financement</h2><span class="cnt">17 programmes ouverts</span></div>
+<div class="fin-scroll">
+<table class="fin">
+<thead>
+<tr><th scope="col">Programme</th><th scope="col">Clientèle admissible</th><th scope="col">Échéance</th></tr>
+</thead>
+<tbody><tr><td><a href="https://faqdd.qc.ca/programmes/fonds-ecoleader-biodiversite/" rel="noopener noreferrer" target="_blank">Fonds Écoleader, volet Biodiversité</a><span class="tag-new">Nouveau</span><span class="sub">FAQDD. Enveloppe de 5,7 M$, ouverte en continu depuis mai 2026, pas de date de fin de dépôt publiée. Le Nº 03 l’indiquait à tort comme en attente d’une date d’appel.</span></td><td>Entreprises à but lucratif, entreprises d’économie sociale (OBNL, coopérative)</td><td class="ech detail">En continu</td></tr><tr><td><a href="https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/programme-developpement-territorial-sectoriel" rel="noopener noreferrer" target="_blank">PDTS, sous-volets 1.1 et 2.2</a><span class="tag-new">Nouveau</span><span class="sub">MAPAQ. Remplace le sous-volet 1.1 agroalimentaire du Nº 03, clos le 6 novembre.</span></td><td>Structures de concertation territoriale, organismes à but non lucratif, coopératives, entités municipales, communautés ou nations autochtones reconnues</td><td class="ech soon">11 janv. 2027</td></tr><tr><td><a href="https://www.canada.ca/fr/developpement-economique-regions-quebec/financement-services/diversification-economique-des-regions-forestieres.html" rel="noopener noreferrer" target="_blank">Diversification économique des régions forestières</a><span class="tag-new">Nouveau</span><span class="sub">Développement économique Canada. S’adresse aux collectivités qui dépendent du secteur forestier.</span></td><td>Organismes à but non lucratif de développement économique, y compris autochtones ; PME dont le projet contribue au plan de diversification d’une collectivité</td><td class="ech detail">Dépenses engagées avant le 31 mars 2029</td></tr><tr><td><a href="https://www.mrcvg.qc.ca/appel-de-projets-en-securite-alimentaire-une-enveloppe-de-500-000-disponible-pour-loutaouais/" rel="noopener noreferrer" target="_blank">Appel de projets en sécurité alimentaire de l’Outaouais</a><span class="tag-new">Nouveau</span><span class="sub">Fonds régions et ruralité, volet 1, MRC de la Vallée-de-la-Gatineau. Enveloppe de 500 000 $.</span></td><td>Organismes, entreprises et partenaires du territoire</td><td class="ech soon">24 déc. 2026</td></tr><tr><td><a href="https://www.mrcal.ca/participer/appels-de-projet/vitalisation-2026" rel="noopener noreferrer" target="_blank">Appel de projets de vitalisation</a><span class="sub">MRC d’Antoine-Labelle. Contribution maximale de 250 000 $ par projet, coût total de 500 000 $ ou moins. Le montant de 1 150 000 $ publié au Nº 03 ne figure pas sur la page officielle.</span></td><td>Organismes et entreprises des 17 municipalités de la MRC d’Antoine-Labelle</td><td class="ech soon">16 déc. 2026</td></tr><tr><td><a href="https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/forets/recherche-connaissances/appel-projets-recherche" rel="noopener noreferrer" target="_blank">Appel de recherche en aménagement durable des forêts</a><span class="sub">MRNF, enveloppe de 1,2 M$. Réservé aux équipes dont la lettre d’intention du 21 septembre a été retenue.</span></td><td>Chercheurs universitaires ou de centres collégiaux de transfert de technologie, déjà engagés dans le concours 2026-2027</td><td class="ech soon">9 déc. 2026, 16 h</td></tr><tr><td><a href="https://cribiq.bio/" rel="noopener noreferrer" target="_blank">Programme de soutien à l’innovation du CRIBIQ</a><span class="sub">Lettre d’intention obligatoire, en dépôt continu.</span></td><td>Non précisée sur la page d’index des appels</td><td class="ech detail">2, 9, 16 et 23 févr. 2027, selon le volet</td></tr><tr><td><a href="https://sshrc-crsh.canada.ca/fr/financement/occasions/subventions-connexion.aspx" rel="noopener noreferrer" target="_blank">Subventions Connexion</a><span class="sub">CRSH. De 10 000 $ à 25 000 $ pour un événement, de 10 000 $ à 50 000 $ pour le rayonnement. Le plancher passe de 7 000 $ à 10 000 $.</span></td><td>Non précisée sur la page</td><td class="ech detail">1er févr., 3 mai, 3 août et 1er nov. 2027, 20 h HE</td></tr><tr><td><a href="https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/aides-financieres/aide-financiere-transformation-distribution-alimentaires/programme-alimentation-sante" rel="noopener noreferrer" target="_blank">Programme Alimentation Santé, volets 1 et 2</a><span class="sub">MAPAQ. Volet 1 (études diagnostiques) et volet 2 (développement de produits, valeur nutritive).</span></td><td>Entreprises de transformation alimentaire, entreprises confiant à la sous-traitance, entreprises avec cuisine centrale, regroupements d’entreprises de transformation</td><td class="ech detail">En continu jusqu’au 31 mars 2029</td></tr><tr><td><a href="https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/programme-appui-developpement-agriculture-agroalimentaire-region" rel="noopener noreferrer" target="_blank">PADAAR</a><span class="sub">MAPAQ. Mesures 4051 (innovation et essai), 4074 et 4075 (relève), 4078 (exploitations agricoles).</span></td><td>Entreprises agricoles, futurs et nouveaux producteurs, exploitations agricoles, selon la mesure</td><td class="ech detail">En continu jusqu’au 15 févr. 2027</td></tr><tr><td><a href="https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/prime-vert/volet2" rel="noopener noreferrer" target="_blank">Prime-Vert, volet 2</a><span class="tag-new">Nouveau</span><span class="sub">MAPAQ. Sous-volets 2.1 et 2.2, catégorie B.</span></td><td>Au 2.1 : organisme privé, organisme à but non lucratif, regroupement d’exploitations agricoles reconnu par le MAPAQ. Au 2.2 : établissements de recherche ou d’enseignement, entités municipales</td><td class="ech detail">En continu jusqu’au 31 mai 2027</td></tr><tr><td><a href="https://mrclaurentides.qc.ca/wp-content/uploads/2025/09/MRC_Laurentides_programme_soutien_PFNL_2025-05.pdf" rel="noopener noreferrer" target="_blank">Soutien à l’innovation culturale des PFNL</a><span class="sub">MRC des Laurentides, seul programme québécois identifié nommément consacré aux PFNL. Politique 2025-2026 toujours en vigueur ; l’enveloppe 2026-2027 n’est pas publiée au 30 novembre.</span></td><td>Entreprises du secteur bioalimentaire, regroupements d’entreprises, conseils de bande, entreprises d’économie sociale à activités commerciales bioalimentaires</td><td class="ech detail">Jusqu’à épuisement des fonds</td></tr><tr><td><a href="https://mrcmitis.ca/fonds-regions-et-ruralite-2/" rel="noopener noreferrer" target="_blank">Fonds régions et ruralité, volets 2 et 3</a><span class="tag-new">Nouveau</span><span class="sub">MRC de La Mitis. Domaines visés : environnement, ruralité, vitalisation du développement rural.</span></td><td>Non définie sur la page, seulement les domaines visés</td><td class="ech detail">Avis d’intention du 11 janv. au 12 mars 2027, puis du 16 août au 15 oct. 2027 (volet 3)</td></tr><tr><td><a href="https://www.quebec.ca/entreprises-et-travailleurs-autonomes/aide-financiere/developpement-economique/projets/secteurs-strategiques-regions" rel="noopener noreferrer" target="_blank">PAPDE, volet 2</a><span class="sub">MEIE, jusqu’à 1 M$ par année. Le meilleur véhicule pour une étude de positionnement de filière.</span></td><td>Organismes à but non lucratif, entreprises d’économie sociale, cégeps et établissements universitaires, centres de recherche, entreprises, municipalités et MRC, conseils de bande</td><td class="ech detail">En continu jusqu’au 31 mars 2029</td></tr><tr><td><a href="https://www.quebec.ca/entreprises-et-travailleurs-autonomes/aide-financiere/developpement-economique/fonds-locaux-investissement" rel="noopener noreferrer" target="_blank">Fonds locaux d’investissement (FLI)</a><span class="sub">Souvent le premier financement accessible à une entreprise de cueillette ou de transformation en démarrage, jusqu’à 150 000 $ en prêt. Dépôt en continu auprès de la MRC ; le 31 décembre 2028 encadre les modalités, non le dépôt.</span></td><td>Entreprises à but lucratif, entreprises collectives (coopératives et OBNL) à activité marchande</td><td class="ech detail">En continu</td></tr><tr><td><a href="https://agriculture.canada.ca/en/programs/agrimarketing-market-diversification-small-medium-enterprises" rel="noopener noreferrer" target="_blank">AgriMarketing, diversification des marchés</a><span class="sub">Agriculture et Agroalimentaire Canada. Priorité aux secteurs touchés par des tarifs ou des perturbations commerciales. Le 31 mars 2028 publié au Nº 03 était la fin du volet des associations nationales, non celle du volet PME.</span></td><td>PME à but lucratif, tous secteurs admissibles</td><td class="ech detail">En continu jusqu’au 30 sept. 2030</td></tr><tr><td><a href="https://www.fbfq.ca/programme/hydro-quebec-pour-la-mise-en-valeur-des-milieux-naturels/" rel="noopener noreferrer" target="_blank">Hydro-Québec, mise en valeur des milieux naturels</a><span class="sub">Fondation pour la biodiversité et la faune du Québec. Un aménagement de forêt nourricière ou la restauration d’un site à ail des bois peuvent s’y loger si le bénéfice écologique prime sur la récolte commerciale.</span></td><td>Pages d’admissibilité vides sur le site officiel</td><td class="ech detail">1<sup>er</sup> oct. et 1<sup>er</sup> déc. chaque année</td></tr></tbody>
+</table>
+</div>
+</section>
+<section class="sec">
+<div class="sec-head"><span class="b" style="background:var(--sec-cal)"></span><h2>Calendrier des événements</h2><span class="cnt">18 rendez-vous</span></div>
+<div class="cal-list"><div class="cal-row"><span class="dt">6 décembre 2026, 13 h</span><span class="ev"><a href="https://www.mycomontreal.qc.ca/fr/conferences" rel="noopener noreferrer" target="_blank">« Au nord du 49<sup>e</sup> parallèle. Champignons, territoire et communautés cries », Cercle des mycologues de Montréal</a><span class="w"> · Jardin botanique de Montréal, Montréal</span></span></div><div class="cal-row"><span class="dt">9 décembre 2026, 9 h</span><span class="ev"><a href="https://www.fesp.ulaval.ca/soutenances-de-theses" rel="noopener noreferrer" target="_blank">Soutenance de thèse de Fanilo Tsiory Raharimanana, « Caractérisation sensorielle des champignons forestiers du Québec »</a><span class="w"> · Université Laval, Québec</span></span></div><div class="cal-row"><span class="dt">11 décembre 2026</span><span class="ev"><a href="https://www.agrireseau.net/petitsfruits/calendrier/120166/introduction-a-la-culture-du-pawpaw-au-quebec" rel="noopener noreferrer" target="_blank">« Introduction à la culture du pawpaw au Québec », formation en ligne</a><span class="w"> · En ligne</span></span></div><div class="cal-row"><span class="dt">15 et 16 décembre 2026, 8 h 30 à 12 h</span><span class="ev"><a href="https://formation.cerfo.quebec/catalogItemDetails/apprendre-quantifier-services-ecosystemiques-itree/11/-1/-1" rel="noopener noreferrer" target="_blank">« Apprendre à quantifier les services écosystémiques avec i-Tree », CERFO</a><span class="w"> · En ligne</span></span></div><div class="cal-row"><span class="dt">12, 13 et 14 janvier 2027</span><span class="ev"><a href="https://salondelagriculture.com/" rel="noopener noreferrer" target="_blank">Salon de l’agriculture</a><span class="w"> · Espace St-Hyacinthe, Saint-Hyacinthe, Montérégie</span></span></div><div class="cal-row"><span class="dt">13 et 27 janvier, 17 février, 10 mars et 7 avril 2027, 12 h à 13 h</span><span class="ev"><a href="https://www.cef-cfr.ca/pmwiki.php?n=CEF.ConferencesULaval" rel="noopener noreferrer" target="_blank">Rencontres du Centre d’étude de la forêt</a><span class="w"> · Université Laval, Québec</span></span></div><div class="cal-row"><span class="dt">21 janvier 2027, 10 h 30</span><span class="ev"><a href="https://ressources-naturelles.canada.ca/science-donnees/science-recherche/centre-recherche/colloques-scf-cfl" rel="noopener noreferrer" target="_blank">« Les rapports entre le secteur forestier et les Premiers Peuples », colloques du Service canadien des forêts</a><span class="w"> · En ligne</span></span></div><div class="cal-row"><span class="dt">25 janvier 2027, 8 h 30 à 17 h</span><span class="ev"><a href="https://irda.qc.ca/fr/nouvelles-evenements/symposium-agroforesterie-fructueuse/" rel="noopener noreferrer" target="_blank">Symposium IRDA, agroforesterie fructueuse (gratuit)</a><span class="w"> · Hôtel Alt Quartier Dix30, Brossard, et en ligne</span></span></div><div class="cal-row"><span class="dt">25 et 26 janvier 2027</span><span class="ev"><a href="https://www.ouranos.ca/node/2359" rel="noopener noreferrer" target="_blank">11<sup>e</sup> Symposium Ouranos</a><span class="w"> · lieu à confirmer</span></span></div><div class="cal-row"><span class="dt">4 et 18 février, puis 29 avril 2027, 10 h 30 à 12 h</span><span class="ev"><a href="https://ressources-naturelles.canada.ca/science-donnees/science-recherche/centre-recherche/colloques-scf-cfl" rel="noopener noreferrer" target="_blank">Colloques du Service canadien des forêts</a><span class="w"> · En ligne</span></span></div><div class="cal-row"><span class="dt">13-14 février 2027</span><span class="ev"><a href="https://ssf.asso.ulaval.ca/salon-de-la-foret/" rel="noopener noreferrer" target="_blank">48<sup>e</sup> Salon de la forêt, Semaine des sciences forestières de l’Université Laval</a><span class="w"> · Pavillon Alphonse-Desjardins, Université Laval</span></span></div><div class="cal-row"><span class="dt">15 février 2027 au 22 juillet 2027</span><span class="ev"><a href="https://www.admissionfp.com/programmes-et-formations/aep/4277/groupes/18996" rel="noopener noreferrer" target="_blank">Cohorte PFNL1-M27, AEP Exploitation de produits forestiers non ligneux (12 places)</a><span class="w"> · Centre multiservice des Samares, Saint-Charles-Borromée, Lanaudière</span></span></div><div class="cal-row"><span class="dt">16 février 2027</span><span class="ev"><a href="https://my.weezevent.com/colloque-grema-2026" rel="noopener noreferrer" target="_blank">Colloque du GREMA, « Recherche et territoire : 5 ans de collaboration »</a><span class="w"> · Landrienne, Abitibi-Témiscamingue</span></span></div><div class="cal-row"><span class="dt">17, 18 et 19 février 2027</span><span class="ev"><a href="https://www.cen.ulaval.ca/fr/communications/colloque-cen/presentation-et-consignes/" rel="noopener noreferrer" target="_blank">Colloque annuel du Centre d’études nordiques</a><span class="w"> · Université de Sherbrooke, Sherbrooke, Estrie</span></span></div><div class="cal-row"><span class="dt">20 février 2027</span><span class="ev"><a href="https://www.centremultiservice.ca/sae/calendrier-de-formations" rel="noopener noreferrer" target="_blank">Départ de la formation Initiation à la cueillette de PFNL</a><span class="w"> · Centre multiservice des Samares, Lanaudière</span></span></div><div class="cal-row"><span class="dt">15 mars au 23 avril 2027</span><span class="ev"><a href="https://www.agrireseau.net/calendrier/118485/procedes-de-mise-en-conserve-pour-les-productions-artisanales" rel="noopener noreferrer" target="_blank">« Procédés de mise en conserve pour les productions artisanales »</a><span class="w"> · En ligne et en présence</span></span></div><div class="cal-row"><span class="dt">18 mars 2027, 10 h 30 à 12 h</span><span class="ev"><a href="https://ressources-naturelles.canada.ca/science-donnees/science-recherche/centre-recherche/colloques-scf-cfl" rel="noopener noreferrer" target="_blank">« L’évolution des connaissances en sylviculture des forêts de feuillus », colloques du Service canadien des forêts</a><span class="w"> · En ligne</span></span></div><div class="cal-row"><span class="dt">jusqu’au 2 mai 2027</span><span class="ev"><a href="https://nouvelles.ulaval.ca/2026/10/22/mycosphaera-pour-une-reconnaissance-du-role-essentiel-des-champignons-dans-nos-ecosystemes-a:08b2feb7-0c0f-4972-832b-aa38bd1dd908" rel="noopener noreferrer" target="_blank">Exposition « La Révolution des fonges »</a><span class="w"> · Université Laval, Québec</span></span></div></div>
+</section>
+</div>
+</div>
+<div class="abo-band">
+<div>
+<h3>Participer à la concertation du secteur</h3>
+<p>Recevez et partagez La Vigie : les nouvelles des régions, les programmes ouverts et les rendez-vous à l'agenda. Vous pouvez aussi écrire directement à <a href="mailto:infolettre_pfnl@groupeageco.ca">infolettre_pfnl@groupeageco.ca</a>.</p>
+</div>
+<a class="cta" href="mailto:infolettre_pfnl@groupeageco.ca?subject=Abonnement%20%C3%A0%20La%20Vigie%20PFNL&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20m%27abonner%20%C3%A0%20l%27infolettre%20La%20Vigie%20PFNL.%0A%0ANom%20%3A%0AOrganisation%20%3A%0AR%C3%A9gion%20%3A%0A" onclick="document.getElementById('abo-fb').hidden=false">S'inscrire à l'infolettre</a>
+</div>
+<div class="abo-fb" id="abo-fb" hidden>
+<p>Si votre client courriel ne s'est pas ouvert, copiez ce message et envoyez-le à <strong>infolettre_pfnl@groupeageco.ca</strong> :</p>
+<textarea class="fallback-texte" id="abo-texte" readonly onclick="this.select()">À : infolettre_pfnl@groupeageco.ca
+Objet : Abonnement à La Vigie PFNL
+
+Bonjour,
+
+Je souhaite m'abonner à l'infolettre La Vigie PFNL.
+
+Nom :
+Organisation :
+Région :
+</textarea>
+<button type="button" class="fallback-copier" onclick="copierTexte('abo-texte', this)">Copier le message</button>
+</div>
+<div class="foot">
+<div>
+<div><strong>La Vigie PFNL</strong> est l'infolettre de la concertation du secteur des PFNL au Québec.</div>
+<div class="foot-legal"><em>Veille assistée par intelligence artificielle, vérifiée et validée par l'équipe de concertation. Chaque information renvoie à sa source d'origine.</em><br/>© 2026 Agéco · Toute reproduction interdite sans accord préalable.</div>
+</div>
+<div class="links">
+<button class="btn-pdf" onclick="window.print()">Version PDF</button>
+</div>
+</div>
+</div>
+<script>
+function copierTexte(id, btn) {
+  var champ = document.getElementById(id);
+  champ.focus(); champ.select();
+  var fait = function(){ var t = btn.textContent; btn.textContent = 'Copié !'; setTimeout(function(){ btn.textContent = t; }, 2000); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(champ.value).then(fait, function(){ try { document.execCommand('copy'); fait(); } catch(e){} });
+  } else {
+    try { document.execCommand('copy'); fait(); } catch(e){}
+  }
+}
+</script>
+</html>
